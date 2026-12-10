@@ -60,6 +60,11 @@ film-*/
 *.request.json
 *.log
 .DS_Store
+# checkpoints transitórios de tarefas resumíveis (não versionar)
+*-progress.json
+.rerun-progress.json
+.finish-progress.json
+.boxfix-progress.json
 
 # ── Experimentos de estilo (saída de teste, não é núcleo) ──
 /tests/

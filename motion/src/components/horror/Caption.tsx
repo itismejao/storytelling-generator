@@ -59,7 +59,7 @@ export const Caption: React.FC<{ tokens: Token[]; appearAt?: number }>
               style={{
                 fontFamily: FONT,
                 fontWeight: 900,
-                fontSize: isRed ? 92 : 78,
+                fontSize: isRed ? 84 : 74,
                 lineHeight: 1.04,
                 textTransform: 'uppercase',
                 color: isRed ? '#f21d13' : '#f4efe6',

@@ -27,17 +27,20 @@ export const SCENE_STARTS = SCENE_FRAMES.reduce<number[]>((acc, f, i) => {
 const r = (t: string): Token => ({ t });
 const R = (t: string): Token => ({ t, red: true });
 
-// legenda por cena (palavra-chave em vermelho = R)
+// legenda por cena — estilo TÓPICO (revisor-de-legendas): SEM ponto final,
+// vírgula só quando muda sentido/ritmo, frases curtas punchy que separam cada
+// beat. Palavra-chave do beat em vermelho = R. Travessão (—) separa os tópicos
+// sem fechar como prosa. Acentos pt-BR preservados (render em caixa alta).
 const CAPS: Token[][] = [
-  [r('Ele'), r('emparedou'), r('a'), r('esposa.'), r('E'), r('a'), r('parede'), R('CHOROU')],
-  [r('Ele'), r('amava'), r('os'), r('bichos.'), r('Até'), r('a'), R('BEBIDA'), r('chegar')],
-  [r('Ele'), r('machucou'), r('o'), r('gato.'), r('E'), r('a'), r('casa'), r('pegou'), R('FOGO')],
-  [r('Sobrou'), r('um'), r('gato'), r('idêntico.'), r('Mancha'), r('branca'), r('no'), r('peito')],
-  [r('O'), r('bicho'), r('o'), R('SEGUIA.'), r('A'), r('mancha'), R('CRESCIA')],
-  [r('No'), r('porão'), r('ele'), r('ergueu'), r('o'), R('MACHADO.'), r('Ela'), r('entrou'), r('na'), r('frente')],
-  [r('Sem'), r('um'), r('grito,'), r('ele'), r('a'), R('EMPAREDOU'), r('ali'), r('mesmo')],
-  [r('A'), r('polícia'), r('já'), r('ia'), r('saindo…'), r('quando'), r('a'), r('parede'), R('RESPONDEU')],
-  [r('Lá'), r('dentro:'), r('o'), r('gato.'), r('A'), r('mancha'), r('em'), r('forma'), r('de'), R('CAVEIRA')],
+  [r('Ele'), r('a'), r('emparedou'), r('—'), r('a'), r('parede'), R('CHOROU')],
+  [r('Amava'), r('os'), r('bichos'), r('—'), r('veio'), r('a'), R('BEBIDA')],
+  [r('Machucou'), r('o'), r('gato'), r('—'), r('a'), r('casa'), r('pegou'), R('FOGO')],
+  [r('Um'), r('gato'), R('IDÊNTICO'), r('—'), r('mancha'), r('no'), r('peito')],
+  [r('Ele'), r('o'), R('SEGUIA'), r('—'), r('a'), r('mancha'), R('CRESCIA')],
+  [r('Ergueu'), r('o'), R('MACHADO'), r('—'), r('ela'), r('à'), r('frente')],
+  [r('Sem'), r('um'), r('grito,'), r('ele'), r('a'), R('EMPAREDOU')],
+  [r('A'), r('polícia'), r('ia'), r('saindo'), r('—'), r('a'), r('parede'), R('RESPONDEU')],
+  [r('Lá'), r('dentro,'), r('o'), r('gato'), r('e'), r('a'), R('CAVEIRA')],
 ];
 
 // frame local onde a legenda começa (casa com o início da fala TTS ~0.7s)
