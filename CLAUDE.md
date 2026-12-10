@@ -12,6 +12,7 @@ Em `.claude/agents/` (rode como `general-purpose` adotando a persona enquanto n�
 - `environment-designer` — consistência de ambiente; dono da `bibles/environment-bible.md`.
 - `revisor-de-legendas` — QA de legenda pt-BR (acentuação, ortografia, quebra, CPS, sincronia) antes de queimar.
 - `revisor-de-motion` — QA/refino de motion graphics por código (`motion/`): loop inspeciona→corrige→re-renderiza (grátis) até passar no crivo (cor/sobreposição/resolução/safe-zone).
+- `diretor-de-pixel-art` — compõe cena de pixel art cinematográfico a partir de bibliotecas de sprites CC0 (cresce/cataloga a lib em `motion/assets/pixel/`), com luz/névoa/partículas/profundidade/grade no motor PixiJS (`motion/src/pixel/`). Usar quando a história for em pixel art pro (acima do B7 stick-man).
 - `diretor-de-pos-producao` — define na concepção o que é geração vs **pós** (geração entrega PLATES limpos; transição/composição/grade/grão/legenda/mix/encode = pós, com feather, nunca baked) e entrega o acabamento final com qualidade.
 
 Eles **debatem até um consenso** (`.claude/agents/CONSENSO-roteiro-arte.md`) e **leem/anexam** lições em `.claude/agents/LEARNINGS.md` (os insights reais de performance do usuário têm prioridade).
