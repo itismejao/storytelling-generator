@@ -35,6 +35,14 @@ Sistema de geração de vídeos curtos verticais (ver `CLAUDE.md`). Hoje usamos 
 
 ---
 
+## [ ] 3. PIXEL ART profissional — Fase 2 (IA local) no Windows
+**Objetivo:** pixel art **bonito e de qualidade de artista** (não stick-man, não amontoado de tiles). A POC provou que **compor tiles por código fica lamacento** — o caminho é **gerar a cena/personagem coeso por IA local** e depois limpar a pixelização.
+**Como (no Windows com GPU):**
+- ComfyUI + **SDXL + LoRA de pixel art** (free; ex.: nerijs/pixel-art-xl — checar licença, usar SDXL/OpenRAIL, **NÃO** Flux.1-dev que é non-commercial). Gerar personagem/cenário de terror coeso (i2i pra consistência de elenco).
+- Limpeza de pixelização por código (Pillow/Pyxelate/image-q/ImageMagick) → sprites/planos limpos.
+- Alimentar a **engine Pixi já pronta** (`motion/src/pixel/` + `dither.ts`) pra compor/animar/graduar esses assets COESOS (luz, dither leve, vinheta) dentro do Remotion.
+**Já pronto no repo:** engine Pixi (PixelScene/dither), assets CC0 0x72 baixados, plano em `docs/pixel-art-pro.md`. Falta só a geração coesa (Windows). No Mac dá pra testar via diffusers/ComfyUI, mas é lento.
+
 ## Observações
 - Os dois usam **ComfyUI local + API** — vale subir o ComfyUI uma vez e os dois adapters conversam com ele.
 - Mac (sessão atual) tem alternativa local de imagem via **Draw Things + Flux schnell (Redux/IP-Adapter)** — mas o foco destes TODOs é o Windows (grátis, GPU).
