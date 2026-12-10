@@ -35,6 +35,7 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
       />
+      {/* Motion Graphics LIMPO (vetor puro, sem CRT). */}
       <Composition
         id="BuracoDaFechadura"
         component={BuracoDaFechadura}
@@ -42,6 +43,17 @@ export const RemotionRoot: React.FC = () => {
         fps={30}
         width={1080}
         height={1920}
+        defaultProps={{ crt: false }}
+      />
+      {/* B3 Retro TV: MESMO vídeo com o tratamento CRT/VHS ligado. */}
+      <Composition
+        id="BuracoDaFechaduraCRT"
+        component={BuracoDaFechadura}
+        durationInFrames={BURACO_TOTAL}
+        fps={30}
+        width={1080}
+        height={1920}
+        defaultProps={{ crt: true }}
       />
     </>
   );

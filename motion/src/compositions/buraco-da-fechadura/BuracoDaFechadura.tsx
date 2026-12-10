@@ -155,7 +155,13 @@ const CRTOverlay: React.FC = () => {
   return <CRTPass glitch={glitch} scan={0.16} />;
 };
 
-export const BuracoDaFechadura: React.FC = () => {
+// `crt` liga/desliga o tratamento CRT/retro-TV. DUAS saídas do MESMO projeto:
+//   crt=false -> Motion Graphics LIMPO (vetor puro, sem scanlines/tracking)
+//   crt=true  -> B3 Retro TV (scanlines + chroma bleed + tracking-glitch)
+// A estrutura de reveal e o áudio são IDÊNTICOS entre as duas; muda só o look.
+export type BuracoProps = { crt?: boolean };
+
+export const BuracoDaFechadura: React.FC<BuracoProps> = ({ crt = false }) => {
   let from = 0;
   return (
     <AbsoluteFill style={{ backgroundColor: '#000' }}>
@@ -178,8 +184,9 @@ export const BuracoDaFechadura: React.FC = () => {
         from += dur;
         return seq;
       })}
-      {/* CRT / retro-TV por cima de TUDO (inclusive legenda) = vemos por um tubo */}
-      <CRTOverlay />
+      {/* CRT / retro-TV por cima de TUDO (inclusive legenda) = vemos por um tubo.
+          SÓ na versão B3 (crt=true); a Motion Graphics fica vetor limpo. */}
+      {crt && <CRTOverlay />}
     </AbsoluteFill>
   );
 };

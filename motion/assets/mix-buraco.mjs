@@ -26,8 +26,16 @@ import { fileURLToPath } from 'node:url';
 const MOTION = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const A = `${MOTION}/assets/sfx-buraco`;
 const W = `${MOTION}/assets/narr-buraco`;
-const VID = `${MOTION}/out/buraco-SILENT.mp4`;
-const OUT = `${MOTION}/out/buraco-da-fechadura.mp4`;
+// Entrada/saída opcionais por CLI: node mix-buraco.mjs [silentIn] [out].
+// Padrões = Motion Graphics limpo. Para a B3: passar o SILENT-CRT e o out da B3.
+// O ÁUDIO é IDÊNTICO nas duas versões (mesma narração/SFX cacheados).
+const argv = process.argv.slice(2);
+const VID = argv[0]
+  ? (path.isAbsolute(argv[0]) ? argv[0] : path.join(MOTION, argv[0]))
+  : `${MOTION}/out/buraco-SILENT.mp4`;
+const OUT = argv[1]
+  ? (path.isAbsolute(argv[1]) ? argv[1] : path.join(MOTION, argv[1]))
+  : `${MOTION}/out/buraco-da-fechadura.mp4`;
 const DUR = 71.0; // segundos do vídeo
 
 // Narração: início de cada beat + ~0.7s de lead (casa com capAt=22f).
