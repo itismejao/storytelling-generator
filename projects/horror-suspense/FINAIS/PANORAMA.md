@@ -19,7 +19,7 @@ Panorama geral de todas as versões produzidas da mesma história, por tipo de g
 | Teste | Modelo | Resultado | Custo |
 |---|---|---|---|
 | Wan 2.2 T2V Fast | Segmind | 2 clipes-teste; teto ~6,25s/720p, mudo, falhou a caveira → não vale rodada completa | **$0,25** |
-| LTX-2-19B | Segmind | Bloqueado (503 "modelo fora do ar"); áudio nativo confirmado na doc; re-testar | **$0,00** |
+| LTX-2 | Segmind / fal.ai | **DESCARTADO** — Segmind fora do ar (503); fal.ai $0,04-0,06/s (~$2,9-4,3/história), mais caro que Grok/Veo sem vantagem | **$0,00** |
 
 ## Custo total (pago, só geração de vídeo/imagem)
 | Item | Custo |
