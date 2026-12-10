@@ -26,6 +26,9 @@ Eles **debatem até um consenso** (`.claude/agents/CONSENSO-roteiro-arte.md`) e 
 - `bibles/character-bible.md`, `bibles/environment-bible.md`, `bibles/voice-anchor.md` — âncoras verbatim que entram em TODO prompt de clipe.
 - `scripts/`, `renders/`.
 
+## TODOs pendentes (entre sessões/máquinas)
+Ver **`TODO.md`** na raiz — implementações locais gratuitas pendentes pro PC Windows (Z-Image local p/ imagem, Hunyuan 1.5 self-host p/ vídeo, ambos via ComfyUI). A lista de tarefas da sessão e a memória NÃO cruzam de máquina; o `TODO.md` versionado é a fonte de verdade.
+
 ## Geradores e ferramentas
 - **Flow** (navegador): Omni 1.2 Flash. **Veo 3.1 Lite** = melhor custo-benefício ($0,15/clipe, áudio nativo bom).
 - Adapters (API, lê chave do `.env`, exige `--allow-network`): `generators/kie-video.mjs` (`--model veo-3.1-lite|grok-imagine|kling-4.0`), `generators/seedance-segmind.mjs`, `generators/hunyuan-hosted.mjs` (fal.ai).
