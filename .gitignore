@@ -88,3 +88,7 @@ projects/**/*
 !projects/*/scripts/**
 !projects/*/bibles/**
 !projects/*/FINAIS/*.md
+!projects/*/stories/*/*.md
+!projects/*/stories/*/scripts/**
+!projects/*/stories/*/bibles/**
+!projects/*/stories/*/audio/*.md
