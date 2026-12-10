@@ -1,6 +1,7 @@
 import { Composition } from 'remotion';
 import { HorrorIntro, horrorIntroSchema } from './compositions/HorrorIntro';
 import { GatoPreto, GATO_PRETO_TOTAL } from './compositions/gato-preto/GatoPreto';
+import { BuracoDaFechadura, BURACO_TOTAL } from './compositions/buraco-da-fechadura/BuracoDaFechadura';
 
 // ===========================================================================
 // Registro de composições. Cada <Composition/> é um "vídeo" renderizável.
@@ -30,6 +31,14 @@ export const RemotionRoot: React.FC = () => {
         id="GatoPreto"
         component={GatoPreto}
         durationInFrames={GATO_PRETO_TOTAL}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="BuracoDaFechadura"
+        component={BuracoDaFechadura}
+        durationInFrames={BURACO_TOTAL}
         fps={30}
         width={1080}
         height={1920}
