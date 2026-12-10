@@ -1,0 +1,9 @@
+# deps
+node_modules/
+
+# render outputs (grandes); mantém a estrutura/README
+out/*.mp4
+out/.caption-assets/
+
+# cache de bundle do remotion
+.remotion/

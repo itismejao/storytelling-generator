@@ -1,0 +1,80 @@
+# ===========================================================================
+# storytelling-generator — o que VAI pro repo: agentes + aprendizado (LEARNINGS,
+# personas, CLAUDE.md), código (generators/tools/motion-src), e os TEXTOS de cada
+# projeto (roteiro final + bíblias + RULES + legendas .srt).
+# O que NÃO vai: chaves, mídia gerada, builds, projetos/renders, deps, venvs.
+# ===========================================================================
+
+# ── Segredos (NUNCA versionar) ──
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+secrets.*
+
+# ── Dependências / ambientes ──
+node_modules/
+.venv/
+.venv-*/
+**/.venv/
+**/.venv-*/
+__pycache__/
+*.pyc
+.cache/
+
+# ── Mídia gerada (nunca versionar — regenerável) ──
+*.mp4
+*.mov
+*.webm
+*.mkv
+*.gif
+*.wav
+*.mp3
+*.m4a
+*.aac
+*.flac
+*.ogg
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.bmp
+*.tiff
+
+# ── Saídas de render / build ──
+out/
+output/
+outputs/
+dist/
+build/
+_build/
+**/renders/
+**/.caption-assets/
+**/.caption-assets*/
+preview-*/
+film-*/
+
+# ── Recibos de geração / logs / scratch ──
+*.request.json
+*.log
+.DS_Store
+
+# ── Experimentos de estilo (saída de teste, não é núcleo) ──
+/tests/
+
+# ── Config local do Claude Code (máquina-específico) ──
+.claude/settings.local.json
+
+# ===========================================================================
+# PROJETOS: commitar SÓ os textos (roteiro final, bíblias, RULES, legendas).
+# Nada de mídia/build/arte-gerada/manifests dos projetos individuais.
+# (ignora tudo sob projects/; re-inclui só os textos de conhecimento:
+#  roteiro final em scripts/, bíblias em bibles/, e RULES.md. renders/ fica de fora.)
+# ===========================================================================
+projects/**/*
+!projects/**/
+!projects/*/RULES.md
+!projects/*/scripts/**
+!projects/*/bibles/**

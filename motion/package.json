@@ -1,0 +1,26 @@
+{
+  "name": "stickman-motion",
+  "version": "1.0.0",
+  "description": "Motion graphics por código (Remotion + Three.js) — intros cinéticas, tipografia e abstrato. Render local, custo $0.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render",
+    "render:demo": "remotion render HorrorIntro out/demo.mp4"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.549",
+    "@remotion/cli": "4.0.549",
+    "@remotion/renderer": "4.0.549",
+    "@remotion/three": "4.0.549",
+    "react": "19.0.0",
+    "react-dom": "19.0.0",
+    "remotion": "4.0.549",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.0.0",
+    "@types/three": "0.180.0"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "directing-stickman-videos": {
+      "commit": "f7604b4a6e2af305b14cdd5c22dd1c9082f10d94",
+      "computedHash": "8c3c35866728a23efd3a2ba401b017fe7dde538d7d8c114a4bd51fa6c6021af0",
+      "skillPath": "skills/directing-stickman-videos/SKILL.md",
+      "source": "kaomei/stickman-video-director",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
