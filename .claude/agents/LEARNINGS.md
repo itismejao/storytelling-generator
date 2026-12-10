@@ -7,6 +7,7 @@ Base compartilhada de lições. **Os dois agentes LEEM este arquivo antes de agi
 ---
 
 ## 1. Ganchos / retenção (roteirista)
+- [2026-12-10] (usuário, #02) **O gancho abre curiosidade mas NÃO pode telegrafar o payoff — nem com trocadilho esperto.** O gancho do Buraco ("...e o que está lá dentro olha de volta") entregava, pra quem presta atenção, que ALGO olha de volta — spoiler do twist. Um trocadilho/duplo-sentido que aponta pro reveal ainda é reveal. Regra: o gancho prende pela PERGUNTA (o que há atrás da porta proibida? por que não posso olhar?) e pelo DREAD (ex.: "eu olhei — e queria não ter olhado"), sem dizer o que é nem antecipar a virada. Teste: "um espectador atento consegue adivinhar o final pelo gancho?" Se sim, reescreve. Par com §1d (o gut-punch é a última coisa).
 - [2026-12-09] (Gato Preto) **Não revele o objeto-mistério no gancho.** "A parede miou" entregava o gato (o payoff central); trocamos por "a parede chorou" — ambíguo, abre loop real. Evidência: consenso ratificado pelos dois; o miado foi reservado pro clipe final como call-and-response de áudio.
 - [2026-12-09] Plante o payoff cedo e SUTIL, resolva só no fim. A mancha é plantada no clipe 4, CRESCE e parece mudar de forma no 5 (SEM caveira), e só vira caveira no clipe 9 (reveal, gato na parede). Mantém o loop fechado sem queimar a revelação. [corrigido 2026-12-10: a forma de caveira é só no clipe 9]
 - [2026-12-09] Compressão: 1 linha de narração por clipe de 8s. Cortar "gordura" (galeria de bichos, "a gente volta um pouco") melhora o ritmo viral.
