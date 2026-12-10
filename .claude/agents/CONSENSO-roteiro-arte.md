@@ -12,6 +12,7 @@ Regra de produção: **a concepção não segue em paralelo isolado** — o TIME
 - `environment-designer` — consistência de ambiente (época/paleta/locações/props); dono da `bibles/environment-bible.md`.
 - `revisor-de-legendas` — QA de legenda pt-BR (acentuação/ortografia/quebra/CPS/sincronia); revisa o SRT antes de queimar.
 - `revisor-de-motion` — QA/refino do render de motion graphics por código (loop grátis inspeciona→corrige→re-renderiza até o crivo); consulta arte/personagem/ambiente pro que pode/não pode.
+- `diretor-de-pos-producao` — na concepção crava a linha geração↔pós (plates limpos vs transição/composição/grade/legenda/mix em pós); no fim entrega o acabamento. Evita artefato baked (ex.: box do B4 → crossfade com feather em pós).
 As bíblias de personagem e ambiente (âncoras verbatim) alimentam TODO prompt de clipe — é o que trava a consistência entre clipes/vídeos. Todos podem desafiar os outros quando afeta o resultado.
 
 ## Loop de consenso (mediado pelo agente principal)

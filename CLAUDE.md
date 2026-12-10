@@ -12,6 +12,7 @@ Em `.claude/agents/` (rode como `general-purpose` adotando a persona enquanto n�
 - `environment-designer` — consistência de ambiente; dono da `bibles/environment-bible.md`.
 - `revisor-de-legendas` — QA de legenda pt-BR (acentuação, ortografia, quebra, CPS, sincronia) antes de queimar.
 - `revisor-de-motion` — QA/refino de motion graphics por código (`motion/`): loop inspeciona→corrige→re-renderiza (grátis) até passar no crivo (cor/sobreposição/resolução/safe-zone).
+- `diretor-de-pos-producao` — define na concepção o que é geração vs **pós** (geração entrega PLATES limpos; transição/composição/grade/grão/legenda/mix/encode = pós, com feather, nunca baked) e entrega o acabamento final com qualidade.
 
 Eles **debatem até um consenso** (`.claude/agents/CONSENSO-roteiro-arte.md`) e **leem/anexam** lições em `.claude/agents/LEARNINGS.md` (os insights reais de performance do usuário têm prioridade).
 
@@ -19,6 +20,7 @@ Eles **debatem até um consenso** (`.claude/agents/CONSENSO-roteiro-arte.md`) e 
 0. **Conceito & Tom** — `diretor-criativo` lê o roteiro/brief, crava o tom por cena e escolhe a FORMA de gerar (+ riscos tom×meio e mitigação). Enquadra tudo.
 1. **Concepção (consenso dos especialistas)** dentro do enquadramento, apoiada nas bíblias → `scripts/*-CONSENSO.md`/`*-FINAL.md` → **usuário aprova**.
 2. **Geração** no gerador escolhido → **usuário aprova**.
+2b. **Acabamento (pós)** — `diretor-de-pos-producao` compõe transições (crossfade/feather, nunca box baked), grade de cor, grão/vinheta, legenda queimada e mux de áudio → master encode platform-safe. Prefira resolver em pós (grátis) a regerar pago.
 3. **Publicação** — "eu preparo, usuário posta" (sem guardar senha; OAuth/token se automatizar).
 
 ## Cada projeto mantém (é o que trava consistência entre vídeos)
