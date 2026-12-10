@@ -67,6 +67,10 @@ film-*/
 # ── Config local do Claude Code (máquina-específico) ──
 .claude/settings.local.json
 
+# ── Pasta PRIVADA: nada aqui sobe (só o README que documenta a pasta) ──
+/private/*
+!/private/README.md
+
 # ===========================================================================
 # PROJETOS: commitar SÓ os textos (roteiro final, bíblias, RULES, legendas).
 # Nada de mídia/build/arte-gerada/manifests dos projetos individuais.
