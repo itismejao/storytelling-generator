@@ -2,8 +2,6 @@
 
 Panorama geral de todas as versões produzidas da mesma história, por tipo de geração, com custo, modelos e ferramentas. Vídeos finais nesta pasta (`FINAIS/*.mp4`). Vertical 9:16.
 
-> ⚠️ **Em finalização:** `05-MOTION-GRAPHICS` e `06-B4` estão passando por uma rodada de acabamento (SFX ricos, legenda estilo tópico, movimento híbrido no B4). Os arquivos aqui serão atualizados quando os agentes fecharem.
-
 ## Resumo por versão
 
 | # | Versão | Tipo de geração | Modelo / Engine | Áudio | Res | Dur | Custo |
@@ -13,7 +11,7 @@ Panorama geral de todas as versões produzidas da mesma história, por tipo de g
 | 03 | **Veo** | Vídeo IA (API) | Veo 3.1 Lite (kie.ai) | voz nativa | 720×1280 | 72s | **$1,35** |
 | 04 | **Seedance** | Vídeo IA (API, mudo) + áudio em pós | Seedance 1.0 Pro Fast (Segmind) | TTS Bodi + SFX (pós) | 720×1280 | 45s | **$1,21** |
 | 05 | **Motion Graphics** | Código local (render grátis) | Remotion + Three.js | TTS Bodi + SFX | 1080×1920 | 67s | **~$0** + ¢TTS |
-| 06 | **B4 · Survival Thriller** | Code Engine + arte por imagem IA | Skill B4 + APIMART nano-banana-2 | TTS + SFX | 1080×1920 | 47s | **~$0,40** + ¢TTS |
+| 06 | **B4 · Survival Thriller** | Code Engine + arte por imagem IA | Skill B4 + APIMART nano-banana-2 | TTS + SFX ricos | 1080×1920 | 47s | **~$0,44** + ¢TTS |
 | 07 | **B6 · Dynamic Meme** | Code Engine (puppet por código) | Skill B6 | TTS Bodi + SFX | 720×1280 | 58s | **~$0** + ¢TTS |
 | 08 | **B7 · Pixel Theater** | Code Engine (pixel por código) | Skill B7 | TTS Bodi + SFX | 1080×1920 | 54s | **~$0** + ¢TTS |
 
