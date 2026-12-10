@@ -11,9 +11,11 @@
 ## GANCHO (0-3s) — abre o loop, não entrega o twist
 Frame 1 = a silhueta preta de um BURACO DE FECHADURA preenchendo a tela, um sliver de luz âmbar doente vazando pelo furo. POV: estamos do lado de fora, olhando pra dentro.
 
-**Narração (0-3s):** "Nesse hotel tem uma porta sem número — e o que está lá dentro olha de volta."
+**Narração (0-3s):** "Nesse hotel, uma porta sem número que ninguém pode abrir. Eu olhei pelo buraco da fechadura — e queria não ter olhado."
 
-Reação/câmera: o matte da fechadura "respira" (micro-zoom), leve tremor de mão. Nada identificável pelo furo ainda — só luz e um vulto impreciso. Loop aberto: *o que olha de volta?*
+Reação/câmera: o matte da fechadura "respira" (micro-zoom), leve tremor de mão. Nada identificável pelo furo ainda — só luz e um vulto impreciso. Loop aberto: *o que ele viu que preferia não ter visto?*
+
+> **O HOOK NÃO PODE ENTREGAR O TWIST (LEARNINGS §1):** proibido dizer/sugerir "olha de volta" / algo olhando / olho / vermelho no gancho — um espectador atento adivinharia o payoff inteiro. O gancho abre CURIOSIDADE + PAVOR ("queria não ter olhado") SEM telegrafar a realização. O olho segue sendo a ÚLTIMA imagem e SÓ ELA (LEARNINGS §1d). Visual do hook: matte de fechadura + âmbar doente + vulto impreciso — SEM olho, SEM vermelho.
 
 ---
 
@@ -22,7 +24,8 @@ Reação/câmera: o matte da fechadura "respira" (micro-zoom), leve tremor de m�
 ### Clipe 1 — HOOK / A PORTA SEM NÚMERO (0-8s)
 - **Visual (keyhole-POV):** o matte de fechadura domina a tela; luz âmbar doente pelo furo; corta pra silhueta do homem (sobretudo, mala) chegando ao balcão da recepção, meia-luz âmbar morta. A recepcionista rígida atrás do balcão entrega a chave.
 - **Reação:** o homem, curioso e cansado, pega a chave; a recepcionista inclina a cabeça, sorriso educado-frio.
-- **Narração:** "Nesse hotel tem uma porta sem número — e o que está lá dentro olha de volta."
+- **Narração:** "Nesse hotel, uma porta sem número que ninguém pode abrir. Eu olhei pelo buraco da fechadura — e queria não ter olhado."
+- **TRAVA (LEARNINGS §1):** o hook NÃO spoila — NADA de "olha de volta"/olho/vermelho aqui. Só curiosidade + pavor antecipado ("queria não ter olhado").
 
 ### Clipe 2 — A PROIBIÇÃO (8-16s)
 - **Visual:** close da silhueta da recepcionista apontando o corredor; inserção da PORTA SEM NÚMERO no fim do corredor, luminária fraca ao lado. Carpete marrom-avermelhado desbotado (NÃO o vermelho-acento).
@@ -74,8 +77,8 @@ Reação/câmera: o matte da fechadura "respira" (micro-zoom), leve tremor de m�
 
 | # | Tempo | Legenda (cue) | Beat |
 |---|-------|---------------|------|
-| 1 | 0:00-0:03 | NESSE HOTEL TEM UMA / PORTA SEM NÚMERO | hook |
-| 2 | 0:03-0:08 | E O QUE ESTÁ LÁ DENTRO / OLHA DE VOLTA | hook |
+| 1 | 0:00-0:03 | UMA PORTA SEM NÚMERO / QUE NINGUÉM PODE ABRIR | hook |
+| 2 | 0:03-0:08 | EU OLHEI PELO BURACO / E QUERIA NÃO TER OLHADO | hook |
 | 3 | 0:08-0:16 | ELA AVISOU TRÊS VEZES / AQUELA PORTA É PROIBIDA | proibição |
 | 4 | 0:16-0:24 | NA CALADA DA NOITE / ELE VOLTOU ATÉ A PORTA | tentação |
 | 5 | 0:24-0:30 | UM AR GELADO / PASSOU PELO BURACO | 1ª espiada |

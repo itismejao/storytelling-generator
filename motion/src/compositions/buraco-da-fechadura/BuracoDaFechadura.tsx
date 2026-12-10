@@ -43,8 +43,8 @@ const B: Token = { t: '', br: true }; // quebra de linha entre os dois tópicos
 // Tabela do roteiro (12 cues). Cenas 1, 4, 5, 7, 8 têm DOIS cues — segundo cue
 // via tokens2/capAt2.
 //
-// cue 1  0:00-0:03  NESSE HOTEL TEM UMA / PORTA SEM NÚMERO       (cena1 a)
-// cue 2  0:03-0:08  E O QUE ESTÁ LÁ DENTRO / OLHA DE VOLTA        (cena1 b)
+// cue 1  0:00-0:03  UMA PORTA SEM NÚMERO / QUE NINGUÉM PODE ABRIR (cena1 a)
+// cue 2  0:03-0:08  EU OLHEI PELO BURACO / E QUERIA NÃO TER OLHADO(cena1 b)  SEM spoiler
 // cue 3  0:08-0:16  ELA AVISOU TRÊS VEZES / AQUELA PORTA É PROIBIDA(cena2)
 // cue 4  0:16-0:24  NA CALADA DA NOITE / ELE VOLTOU ATÉ A PORTA   (cena3)
 // cue 5  0:24-0:30  UM AR GELADO / PASSOU PELO BURACO             (cena4 a)
@@ -67,10 +67,11 @@ type SceneCap = {
 // no GatoPreto). Segundos cues posicionados pelo offset dentro da cena.
 const CAP: SceneCap[] = [
   // cena 1 (0-8s): cue1 em 0.0, cue2 em 3.0s -> frame local 90
+  // HOOK SEM SPOILER (LEARNINGS §1): nada de "olha de volta"/olho/vermelho aqui.
   {
-    tokens: [r('Nesse'), r('hotel'), r('tem'), r('uma'), B, r('porta'), r('sem'), r('número')],
+    tokens: [r('Uma'), r('porta'), r('sem'), r('número'), B, r('que'), r('ninguém'), r('pode'), r('abrir')],
     capAt: 22,
-    tokens2: [r('O'), r('que'), r('está'), r('lá'), r('dentro'), B, r('olha'), r('de'), r('volta')],
+    tokens2: [r('Eu'), r('olhei'), r('pelo'), r('buraco'), B, r('e'), r('queria'), r('não'), r('ter'), r('olhado')],
     capAt2: 90,
   },
   // cena 2 (8-16s): cue3
