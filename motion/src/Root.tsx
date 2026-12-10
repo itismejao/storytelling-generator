@@ -3,6 +3,7 @@ import { HorrorIntro, horrorIntroSchema } from './compositions/HorrorIntro';
 import { GatoPreto, GATO_PRETO_TOTAL } from './compositions/gato-preto/GatoPreto';
 import { BuracoDaFechadura, BURACO_TOTAL } from './compositions/buraco-da-fechadura/BuracoDaFechadura';
 import { PixelPOC, PIXEL_POC_TOTAL } from './compositions/pixel-poc/PixelPOC';
+import { GatoPretoPixel, GATO_PRETO_PIXEL_TOTAL } from './compositions/gato-preto-pixel/GatoPretoPixel';
 
 // ===========================================================================
 // Registro de composições. Cada <Composition/> é um "vídeo" renderizável.
@@ -61,6 +62,16 @@ export const RemotionRoot: React.FC = () => {
         id="PixelPOC"
         component={PixelPOC}
         durationInFrames={PIXEL_POC_TOTAL}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      {/* GatoPretoPixel: pixel-art CINEMATOGRÁFICO (sprites CC0 + luz/névoa/profundidade),
+          9 beats casados com a narração em cache. 1080x1920 @ 30fps, ~67.5s. */}
+      <Composition
+        id="GatoPretoPixel"
+        component={GatoPretoPixel}
+        durationInFrames={GATO_PRETO_PIXEL_TOTAL}
         fps={30}
         width={1080}
         height={1920}
