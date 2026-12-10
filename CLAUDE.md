@@ -36,7 +36,13 @@ Ver **`TODO.md`** na raiz — implementações locais gratuitas pendentes pro PC
 - Adapters (API, lê chave do `.env`, exige `--allow-network`): `generators/kie-video.mjs` (`--model veo-3.1-lite|grok-imagine|kling-4.0`), `generators/seedance-segmind.mjs`, `generators/hunyuan-hosted.mjs` (fal.ai).
 - Pós: `tools/add-audio.mjs` (narração Bodi + SFX + bed + mix, pros geradores MUDOS), `tools/burn-captions.mjs` (legenda TikTok, enxuta na banda baixa).
 - SFX: `tools/sfx-fetch.mjs` (baixa SFX reais da Freesound — CC0 grátis, precisa `FREESOUND_API_KEY`) + `tools/sfx-finish.mjs` (acabamento SoX: drone/sting/heartbeat/whisper/creak/drip/ambience). Saída WAV 48k pro plano do add-audio via `{file}`. (SoX via `brew install sox`.)
-- **Motion graphics por código** ($0/clipe): `motion/` (Remotion + Three.js) — pra explicativo/tipografia/abstrato, não terror fotorrealista.
+- **Motion graphics por código** ($0/clipe): `motion/` (Remotion + Three.js) — pra explicativo/tipografia/abstrato/terror vetorial.
+
+## Engines GRÁTIS vs PAGOS (o que o usuário chama de "gratuitos / custo zero")
+Quando o usuário pede pra "rodar só os gratuitos", ele se refere a **TODOS os estilos de custo zero (plural), não só o motion graphics**. Gerar a história em VÁRIOS estilos grátis.
+- **GRÁTIS ($0, só centavos de TTS):** **Motion Graphics** (Remotion+Three.js) · **B3 Retro TV** · **B6 Dynamic Meme** · **B7 Pixel Theater** · **B9 Whiteboard** — todos desenho por código/procedural, sem API de imagem paga.
+- **PAGOS:** Flow · Grok · Veo · Seedance (vídeo IA) e **B4 Survival Thriller** + B1/B2/B5/B8 (arte por imagem IA / APIMART).
+- "1ª leva grátis" = produzir a história nos engines grátis acima (o diretor-criativo escolhe quais estilos fazem sentido pro tom; alguns como B9/B6 podem destoar do terror — sinalizar).
 
 ## Regras de ouro (ver LEARNINGS.md para detalhes)
 - Gancho/punchline nos 2–3s primeiros; reação de personagem explícita; metáfora de som ≠ efeito visual literal.
