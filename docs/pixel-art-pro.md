@@ -31,3 +31,7 @@ Novo motor `motion/src/pixel/` (PixiStage.tsx, atlas.ts, mood.ts, dither.glsl) +
 - **Evitar LPC** (CC-BY-SA/GPL — crédito por-artista + share-alike).
 - **LoRAs Flux.1-dev = non-commercial** → proibido pra vídeo monetizado; usar SDXL+OpenRAIL ou FLUX.2-klein (Apache).
 - Remotion: grátis no nosso porte (≤3 pessoas).
+
+## Veredito da POC (2026-12-10) — honesto
+- A engine (PixiJS + dither GLSL em Remotion) funciona, $0. MAS **compor tiles por código numa cena cinematográfica = lamacento/confuso** (luzes aditivas soltas, perspectiva de piso emaranhada, sprite vira "card"). Nem Kenney (fofo) nem 0x72 (turvo) chegaram em "lindo profissional".
+- **Próximo passo recomendado = FASE 2 (IA local):** Draw Things + LoRA de pixel SDXL gera cena/personagem coeso num passe → limpeza de pixelização. Produz arte coerente de artista, não amontoado de tiles. A engine Pixi continua útil pra compor/animar/graduar sprites JÁ coesos (ex.: um personagem gerado pela IA + luz/efeitos).
