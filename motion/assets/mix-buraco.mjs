@@ -7,12 +7,17 @@
 // 2ª voz). SFX reais finalizados: assets/sfx-buraco/*.wav.
 //
 // TEMPO (motion graphics @30fps): 8 cenas, starts (s): 0, 8, 16, 24, 32, 40,
-// 48, 58. Cena 8 = 13s (abriga as duas falas + segura o freeze). Total 71.0s.
+// 48, 58. Cena 8 = 13s (abriga as duas falas + o reveal final + freeze).
+// Total 71.0s.
+// REESTRUTURA (LEARNINGS §1d — reveal é a ÚLTIMA imagem): cena 7 = A VERGONHA /
+// A CONSULTA (sem olho; vermelho ainda ambíguo). O OLHO só resolve no FIM da
+// cena 8, na palavra "...VERMELHOS" da recepcionista, em freeze.
 // Cortes internos: giro cena5 ~35.5s + corte ~36.3s; vermelho-in cena6 ~40.9s;
-// blink do olho cena7 ~53.0s; flashback cena8 ~63.2s; olho-freeze ~65.2s.
+// recuo+corte-balcão cena7 ~52.4s; flashback cena8 ~63.0s; REVEAL do olho +
+// blink + STING ~70.0s (frame local 360 da cena 8) = freeze/última imagem.
 //
 // Call-and-response do AR FRIO (3 texturas do MESMO sopro): cold-whoosh-soft
-// (b4, whisper) -> cold-whoosh-mid (b6, ambience) -> wet-blink (b7, drip).
+// (b4, whisper) -> cold-whoosh-mid (b6, ambience) -> wet-blink (b8 REVEAL, drip).
 // Bed contínuo sob tudo; SFX duckados sob a narração; master loudnorm -14 LUFS.
 import { spawnSync } from 'node:child_process';
 import path from 'node:path';
@@ -34,9 +39,9 @@ const NARR = [
   { f: '04.wav',  at: 24.7 },
   { f: '05.wav',  at: 32.7 },
   { f: '06.wav',  at: 40.7 },
-  { f: '07.wav',  at: 48.7 },
-  { f: '08.wav',  at: 58.6 }, // narrador: "Ela suspirou..."
-  { f: '08b.wav', at: 64.9 }, // recepcionista: assina o freeze do olho
+  { f: '07.wav',  at: 48.7 }, // narrador: "Ele achou que tinham bloqueado o furo..."
+  { f: '08.wav',  at: 58.6 }, // recepcionista: "Você olhou pelo buraco? Um homem matou..."
+  { f: '08b.wav', at: 64.9 }, // recepcionista: "...completamente VERMELHOS" dispara o reveal
 ];
 
 const toVol = (db) => Math.pow(10, db / 20);
@@ -65,13 +70,17 @@ const SFX = [
   // cena 6 2ª ESPIADA / VERMELHO (40-48): cold-whoosh-mid = CALL #2 + batida
   { f: 'cold-whoosh-mid.wav',  at: 41.0, db: -12 },  // o frio ainda ali (call #2)
   { f: 'heartbeat.wav',        at: 43.5, db: -13 },  // escala (ambíguo -> entender)
-  // cena 7 RECONHECIMENTO (48-58): drone sobe + wet-blink = RESPOSTA + STING
-  { f: 'heartbeat.wav',        at: 49.5, db: -12 },
-  { f: 'wet-blink.wav',        at: 53.0, db: -8  },  // o OLHO pisca (resposta do call)
-  { f: 'sting-reveal.wav',     at: 53.1, db: -5  },  // STING sobre o blink (o reveal)
-  // cena 8 VERDADE (58-71): flashback-hit surdo + STING final sobre o freeze
-  { f: 'flashback-hit.wav',    at: 63.2, db: -13 },  // hit surdo no flashback-silhueta
-  { f: 'sting-final.wav',      at: 65.2, db: -5  },  // STING final sobre o FREEZE do olho
+  // cena 7 VERGONHA / CONSULTA (48-58): recuo constrangido + passos até o balcão
+  // (SEM reveal aqui — o vermelho segue ambíguo). Batida calma de tensão.
+  { f: 'heartbeat.wav',        at: 49.5, db: -14 },
+  { f: 'carpet-steps.wav',     at: 52.6, db: -18 },  // ele cruza até o balcão
+  // cena 8 VERDADE / GUT-PUNCH (58-71): backstory -> flashback surdo -> REVEAL
+  // do olho + blink + STING = ÚLTIMA imagem (freeze). Aqui mora o call-response.
+  { f: 'heartbeat.wav',        at: 66.5, db: -12 },  // escala rumo ao reveal
+  { f: 'flashback-hit.wav',    at: 63.0, db: -13 },  // hit surdo no flashback-silhueta
+  { f: 'wet-blink.wav',        at: 70.0, db: -8  },  // o OLHO pisca (resposta do call do ar frio)
+  { f: 'sting-reveal.wav',     at: 70.0, db: -5  },  // STING sobre o blink (o reveal)
+  { f: 'sting-final.wav',      at: 70.2, db: -4  },  // STING final sobre o FREEZE do olho (última imagem)
 ];
 
 // ---------------------------------------------------------------------------
@@ -93,7 +102,8 @@ const narrLabels = [];
 NARR.forEach((n, i) => {
   const idx = i + 2;
   const ms = Math.round(n.at * 1000);
-  const vol = n.f === '08b.wav' ? 1.45 : 1.6; // recepcionista intimista
+  // 08 + 08b = recepcionista (intimista, um tom abaixo do narrador)
+  const vol = (n.f === '08.wav' || n.f === '08b.wav') ? 1.45 : 1.6;
   fc += `[${idx}:a]${SR},adelay=${ms}|${ms},volume=${vol}[nar${i}];`;
   narrLabels.push(`[nar${i}]`);
 });

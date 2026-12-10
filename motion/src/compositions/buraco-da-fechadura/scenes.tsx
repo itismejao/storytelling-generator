@@ -20,6 +20,8 @@ type SceneProps = {
   tokens: Token[];
   tokens2?: Token[];
   capAt2?: number;
+  tokens3?: Token[];
+  capAt3?: number;
 };
 
 // ---------------------------------------------------------------------------
@@ -69,10 +71,13 @@ const RoomBeyond: React.FC<{ pale?: React.ReactNode; warm?: number }>
   );
 };
 
-// Troca de legenda no meio do beat (duas-cues por cena).
-const DualCaption: React.FC<Pick<SceneProps, 'tokens' | 'capAt' | 'tokens2' | 'capAt2'>>
-  = ({ tokens, capAt, tokens2, capAt2 }) => {
+// Troca de legenda no meio do beat (até TRÊS cues por cena).
+const DualCaption: React.FC<Pick<SceneProps, 'tokens' | 'capAt' | 'tokens2' | 'capAt2' | 'tokens3' | 'capAt3'>>
+  = ({ tokens, capAt, tokens2, capAt2, tokens3, capAt3 }) => {
   const frame = useCurrentFrame();
+  if (tokens3 && capAt3 != null && frame >= capAt3) {
+    return <Caption tokens={tokens3} appearAt={capAt3} />;
+  }
   if (tokens2 && capAt2 != null && frame >= capAt2) {
     return <Caption tokens={tokens2} appearAt={capAt2} />;
   }
@@ -368,32 +373,69 @@ export const Scene6: React.FC<SceneProps> = (p) => {
 };
 
 // ===========================================================================
-// CENA 7 — O RECONHECIMENTO (48-58s)  ← o VERMELHO = o OLHO dela
-// O campo vermelho GANHA profundidade: íris, branco úmido, specular — é um
-// OLHO. PISCA uma vez (wet blink). STING sobre o blink. Dois cues:
-// "NÃO ERA UM OBJETO" -> "ERA UM OLHO / OLHANDO DE VOLTA".
+// CENA 7 — A VERGONHA / A CONSULTA (48-58s)
+// Ele recua do furo CONSTRANGIDO (acha que bloquearam o furo porque o pegaram
+// espiando). O vermelho NÃO vira olho aqui — segue CHAPADO/ambíguo, e logo
+// some quando ele se afasta. Corte: ele atravessa até o balcão pra perguntar.
+// TRAVA (LEARNINGS §1d): NENHUM olho/íris/brilho/blink neste beat — o reveal
+// é a ÚLTIMA imagem (cena 8). Dois cues:
+// "ACHOU QUE BLOQUEARAM O FURO" -> "FOI PERGUNTAR".
 // ===========================================================================
 export const Scene7: React.FC<SceneProps> = (p) => {
   const frame = useCurrentFrame();
-  // o olho se resolve do campo chapado (push-in)
-  const resolve = interpolate(frame, [p.dur * 0.1, p.dur * 0.42], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-  const push = interpolate(frame, [0, p.dur], [1.0, 1.12]);
-  // UMA piscada ~meio
-  const blinkAt = Math.round(p.dur * 0.5);
-  const blink = interpolate(frame, [blinkAt, blinkAt + 5, blinkAt + 11], [0, 1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-  // sting flash sobre o blink
-  const sting = interpolate(frame, [blinkAt - 1, blinkAt + 2, blinkAt + 10], [0, 0.4, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const { width, height } = useVideoConfig();
+  const flick = useCandleFlicker();
+  // fase A (0-44%): ainda no furo, vermelho CHAPADO ambíguo -> ele recua e o
+  // furo escurece (afasta o olho). fase B (44-100%): balcão da recepção.
+  const cutAt = Math.round(p.dur * 0.44);
+  const atKeyhole = frame < cutAt;
+  // ele afasta o olho do furo -> o campo vermelho esmaece pro escuro no fim da fase A
+  const pullBack = interpolate(frame, [cutAt * 0.55, cutAt], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  // ele se aproxima do balcão na fase B (leve push-in)
+  const approach = interpolate(frame, [cutAt, p.dur], [1.04, 1.0], { extrapolateLeft: 'clamp' });
   return (
-    <AbsoluteFill style={{ backgroundColor: '#000' }}>
-      <KeyholeMask breathe={false} tremor={0.6} cx={0.5} cy={0.4} scale={1.0}
-        edgeGlow="rgba(140,60,60,0.35)">
-        <AbsoluteFill style={{ transform: `scale(${push})`, transformOrigin: '50% 40%' }}>
-          <RedEye resolve={resolve} blink={blink} />
+    <AbsoluteFill style={{ backgroundColor: KPAL.ink }}>
+      {atKeyhole ? (
+        // ainda pelo furo: campo vermelho CHAPADO ambíguo (SEM olho) que some
+        // conforme ele afasta o rosto, constrangido.
+        <KeyholeMask breathe tremor={1.0} cx={0.5} cy={0.4} scale={1.0}
+          edgeGlow="rgba(120,150,140,0.3)">
+          <AbsoluteFill style={{ backgroundColor: '#000' }}>
+            <FlatRedField opacity={pullBack} />
+          </AbsoluteFill>
+        </KeyholeMask>
+      ) : (
+        // corte: ele cruza o corredor e chega ao balcão pra perguntar.
+        <AbsoluteFill style={{ backgroundColor: KPAL.ink, transform: `scale(${approach})`, transformOrigin: '50% 46%' }}>
+          <AbsoluteFill style={{
+            background: `radial-gradient(82% 70% at 50% 46%, #1a1309 0%, #0a0806 55%, #050403 100%)`,
+          }} />
+          <AbsoluteFill style={{
+            background: `radial-gradient(30% 24% at 42% 28%, rgba(181,131,47,${0.4 * flick}) 0%, transparent 70%)`,
+            mixBlendMode: 'screen',
+          }} />
+          <svg width={width} height={height} style={{ position: 'absolute', inset: 0 }}>
+            {/* balcão da recepção */}
+            <rect x={0} y={height * 0.64} width={width} height={height * 0.36} fill="#0a0704" />
+            <rect x={0} y={height * 0.6} width={width} height={height * 0.06} fill="#0e0a06" />
+            {/* chaveiro de parede atrás */}
+            <g stroke="#1a130c" strokeWidth={3}>
+              {new Array(5).fill(0).map((_, i) => (
+                <line key={i} x1={width * (0.12 + i * 0.09)} y1={height * 0.2} x2={width * (0.12 + i * 0.09)} y2={height * 0.27} />
+              ))}
+            </g>
+          </svg>
+          {/* recepcionista atrás do balcão */}
+          <div style={{ position: 'absolute', left: '6%', top: '18%', width: 360, height: 560 }}>
+            <ClerkSil point={false} />
+          </div>
+          {/* homem de costas/perfil se aproximando pra perguntar (envergonhado) */}
+          <div style={{ position: 'absolute', right: '4%', bottom: '0%', width: 380, height: 660 }}>
+            <ManSil variant="stand" flip />
+          </div>
         </AbsoluteFill>
-      </KeyholeMask>
-      {/* sting sobre o blink */}
-      <AbsoluteFill style={{ backgroundColor: '#fff', opacity: sting, mixBlendMode: 'screen' }} />
-      <Dust count={12} />
+      )}
+      <Dust count={14} />
       <Vignette strength={0.9} />
       <FilmGrain />
       <DualCaption {...p} />
@@ -403,25 +445,41 @@ export const Scene7: React.FC<SceneProps> = (p) => {
 };
 
 // ===========================================================================
-// CENA 8 — A VERDADE / A RECEPCIONISTA (58-68s)  ← fecha o loop
-// Recepcionista atrás do balcão; ela suspira; flashback-silhueta BREVE
-// (violência SUGERIDA); corte de volta ao matte de fechadura: o OLHO VERMELHO
-// enchendo o furo (FREEZE = cover). Dois cues (narrador -> recepcionista).
+// CENA 8 — A VERDADE / O GUT-PUNCH (58-71s)  ← o reveal é a ÚLTIMA IMAGEM
+// Recepcionista atrás do balcão: suspira, pergunta "você olhou pelo buraco?",
+// crava a backstory. Flashback-silhueta BREVE (violência SUGERIDA). Volta ao
+// matte de fechadura com o campo vermelho AINDA CHAPADO/ambíguo — e SÓ no fim,
+// na palavra "...VERMELHOS" da recepcionista, o campo RESOLVE num OLHO que
+// pisca uma vez -> STING -> FREEZE (última imagem). Dois cues (recepcionista).
+// TRAVA (LEARNINGS §1d): o olho/íris/brilho/blink só existem nos ~últimos 1.5s.
 // ===========================================================================
 export const Scene8: React.FC<SceneProps> = (p) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const flick = useCandleFlicker();
-  // fases: recepcionista (0-40%) -> flashback breve (40-55%) -> freeze do olho (55-100%)
-  const flashIn = p.dur * 0.4;
-  const flashOut = p.dur * 0.55;
-  const eyeIn = p.dur * 0.58;
+  // fases (em frames locais; p.dur = 390 @30fps = 13s):
+  //  clerk      0   -> 150  (pergunta + começa a backstory)
+  //  flashback  150 -> 195  (violência SUGERIDA, breve)
+  //  keyhole    195 -> 360  (volta ao furo: vermelho CHAPADO, AINDA ambíguo)
+  //  REVEAL     360 -> fim  (na palavra "VERMELHOS": resolve o OLHO + blink + freeze)
+  const flashIn = 150;
+  const flashOut = 195;
+  const keyholeIn = 195;
+  const revealAt = 365;          // casa com a palavra final "...VERMELHOS" de 08b (~70.2s)
   const phaseClerk = frame < flashIn;
   const phaseFlash = frame >= flashIn && frame < flashOut;
-  const phaseEye = frame >= flashOut;
-  // freeze do olho: congela o blink/estado parando o frame
-  const frozen = Math.min(frame, p.dur - 4);
-  const eyeReveal = interpolate(frozen, [eyeIn, eyeIn + 24], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const phaseKeyhole = frame >= keyholeIn;
+  // fade de entrada do furo (depois do flashback)
+  const keyholeFade = interpolate(frame, [keyholeIn, keyholeIn + 12], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  // O REVEAL: o campo vermelho CHAPADO resolve num OLHO só a partir de revealAt.
+  // Freeze nos últimos frames (congela o estado parando a progressão).
+  const frozen = Math.min(frame, p.dur - 3);
+  const resolve = interpolate(frozen, [revealAt, revealAt + 20], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  // UMA piscada úmida logo que o olho aparece
+  const blinkAt = revealAt + 10;
+  const blink = interpolate(frozen, [blinkAt, blinkAt + 5, blinkAt + 11], [0, 1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  // STING branco seco sobre o reveal/blink
+  const sting = interpolate(frame, [revealAt - 1, revealAt + 3, revealAt + 14], [0, 0.45, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
   return (
     <AbsoluteFill style={{ backgroundColor: KPAL.ink }}>
       {phaseClerk && (
@@ -438,7 +496,7 @@ export const Scene8: React.FC<SceneProps> = (p) => {
             <rect x={0} y={height * 0.66} width={width} height={height * 0.34} fill="#0a0704" />
             <rect x={0} y={height * 0.62} width={width} height={height * 0.06} fill="#0e0a06" />
           </svg>
-          {/* recepcionista suspira */}
+          {/* recepcionista suspira e pergunta */}
           <div style={{ position: 'absolute', left: '50%', top: '14%', transform: 'translateX(-50%)', width: 400, height: 620 }}>
             <ClerkSil sigh={interpolate(frame, [flashIn * 0.4, flashIn], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })} />
           </div>
@@ -461,17 +519,27 @@ export const Scene8: React.FC<SceneProps> = (p) => {
           </AbsoluteFill>
         </AbsoluteFill>
       )}
-      {phaseEye && (
-        // volta ao matte de fechadura: o OLHO VERMELHO enchendo o furo = FREEZE
-        <AbsoluteFill style={{ backgroundColor: '#000' }}>
-          <KeyholeMask breathe={false} tremor={0} cx={0.5} cy={0.4} scale={1.0}
-            edgeGlow="rgba(140,60,60,0.4)">
-            <RedEye resolve={1} blink={0} look={0} />
+      {phaseKeyhole && (
+        // volta ao matte de fechadura. Até revealAt: campo vermelho CHAPADO,
+        // ambíguo (SEM olho). A partir de revealAt: RESOLVE num OLHO + blink +
+        // FREEZE = a ÚLTIMA imagem.
+        <AbsoluteFill style={{ backgroundColor: '#000', opacity: keyholeFade }}>
+          <KeyholeMask breathe={frame < revealAt} tremor={frame < revealAt ? 0.8 : 0} cx={0.5} cy={0.4} scale={1.0}
+            edgeGlow={resolve > 0.02 ? 'rgba(140,60,60,0.4)' : 'rgba(120,150,140,0.3)'}>
+            {resolve < 0.02 ? (
+              // ainda CHAPADO/ambíguo (nenhum olho)
+              <AbsoluteFill style={{ backgroundColor: '#000' }}>
+                <FlatRedField opacity={1} />
+              </AbsoluteFill>
+            ) : (
+              // o OLHO resolve do campo chapado (reveal final)
+              <RedEye resolve={resolve} blink={blink} look={0} />
+            )}
           </KeyholeMask>
-          {/* fade de entrada do olho */}
-          <AbsoluteFill style={{ backgroundColor: '#000', opacity: 1 - eyeReveal }} />
         </AbsoluteFill>
       )}
+      {/* STING branco sobre o reveal */}
+      <AbsoluteFill style={{ backgroundColor: '#fff', opacity: sting, mixBlendMode: 'screen' }} />
       <Dust count={14} />
       <Vignette strength={0.92} />
       <FilmGrain />
