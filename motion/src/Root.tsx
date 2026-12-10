@@ -2,6 +2,7 @@ import { Composition } from 'remotion';
 import { HorrorIntro, horrorIntroSchema } from './compositions/HorrorIntro';
 import { GatoPreto, GATO_PRETO_TOTAL } from './compositions/gato-preto/GatoPreto';
 import { BuracoDaFechadura, BURACO_TOTAL } from './compositions/buraco-da-fechadura/BuracoDaFechadura';
+import { PixelPOC, PIXEL_POC_TOTAL } from './compositions/pixel-poc/PixelPOC';
 
 // ===========================================================================
 // Registro de composições. Cada <Composition/> é um "vídeo" renderizável.
@@ -54,6 +55,15 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
         defaultProps={{ crt: true }}
+      />
+      {/* PixelPOC: pixel art PROFISSIONAL com sprites CC0 (Kenney) via PixiJS. */}
+      <Composition
+        id="PixelPOC"
+        component={PixelPOC}
+        durationInFrames={PIXEL_POC_TOTAL}
+        fps={30}
+        width={1080}
+        height={1920}
       />
     </>
   );

@@ -9,7 +9,9 @@ import { PALETTE } from './atmosphere';
 // appearAt: frame local onde a legenda começa a aparecer.
 // ===========================================================================
 
-export type Token = { t: string; red?: boolean };
+// `br:true` força quebra de linha entre os DOIS tópicos (estilo TÓPICO: 2 linhas
+// limpas, SEM travessão/pontuação de junção). Um token-break não desenha texto.
+export type Token = { t: string; red?: boolean; br?: boolean };
 
 export const Caption: React.FC<{ tokens: Token[]; appearAt?: number }>
   = ({ tokens, appearAt = 10 }) => {
@@ -36,11 +38,16 @@ export const Caption: React.FC<{ tokens: Token[]; appearAt?: number }>
           flexWrap: 'wrap',
           justifyContent: 'center',
           alignContent: 'flex-start',
-          gap: '0 18px',
-          padding: '0 70px',
+          gap: '2px 14px',
+          padding: '0 44px',
         }}
       >
         {tokens.map((tok, i) => {
+          // quebra forçada entre os tópicos: um elemento de largura total que
+          // força o flex-wrap pra próxima linha (sem desenhar pontuação).
+          if (tok.br) {
+            return <div key={i} style={{ flexBasis: '100%', height: 0 }} />;
+          }
           const start = appearAt + i * 3; // pop escalonado palavra-a-palavra
           const pop = spring({
             frame: frame - start,
@@ -59,13 +66,13 @@ export const Caption: React.FC<{ tokens: Token[]; appearAt?: number }>
               style={{
                 fontFamily: FONT,
                 fontWeight: 900,
-                fontSize: isRed ? 84 : 74,
-                lineHeight: 1.04,
+                fontSize: isRed ? 66 : 60,
+                lineHeight: 1.08,
                 textTransform: 'uppercase',
                 color: isRed ? '#f21d13' : '#f4efe6',
-                WebkitTextStroke: '6px #000',
+                WebkitTextStroke: '5px #000',
                 paintOrder: 'stroke fill',
-                letterSpacing: -1,
+                letterSpacing: -1.5,
                 textShadow: isRed
                   ? '0 0 20px rgba(242,29,19,0.95), 0 0 40px rgba(209,29,18,0.6), 0 6px 12px rgba(0,0,0,0.9)'
                   : '0 6px 12px rgba(0,0,0,0.9)',
