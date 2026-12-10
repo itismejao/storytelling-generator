@@ -44,6 +44,9 @@ Quando o usuário pede pra "rodar só os gratuitos", ele se refere a **TODOS os 
 - **PAGOS:** Flow · Grok · Veo · Seedance (vídeo IA) e **B4 Survival Thriller** + B1/B2/B5/B8 (arte por imagem IA / APIMART).
 - "1ª leva grátis" = produzir a história nos engines grátis acima (o diretor-criativo escolhe quais estilos fazem sentido pro tom; alguns como B9/B6 podem destoar do terror — sinalizar).
 
+## Entrega de MÚLTIPLOS estilos → SEMPRE gerar um index.html (obrigatório)
+Toda vez que o usuário pedir a história em **vários estilos/versões**, gerar **um `index.html` local** na pasta da história (ex.: `projects/<proj>/stories/<nome>/index.html` ou `.../FINAIS/index.html`) pra ele ver/comparar e **tocar os vídeos inline sem navegar entre pastas**. Requisitos: self-contained (CSS inline), tema do projeto, 1 card por versão com `<video controls>` (caminho relativo à pasta `renders/`), + tipo de geração, engine e custo. Atualizar o index conforme novas versões ficam prontas. NÃO é Artifact da Claude (CSP bloqueia vídeo local) — é HTML local aberto no navegador. Ver os exemplos: `projects/horror-suspense/FINAIS/index.html` e `stories/02-buraco-da-fechadura/index.html`.
+
 ## Regras de ouro (ver LEARNINGS.md para detalhes)
 - Gancho/punchline nos 2–3s primeiros; reação de personagem explícita; metáfora de som ≠ efeito visual literal.
 - Rosto/identidade travados na bíblia (sombra/half-lit evita drift).
