@@ -43,6 +43,9 @@ Sistema de geração de vídeos curtos verticais (ver `CLAUDE.md`). Hoje usamos 
 - Alimentar a **engine Pixi já pronta** (`motion/src/pixel/` + `dither.ts`) pra compor/animar/graduar esses assets COESOS (luz, dither leve, vinheta) dentro do Remotion.
 **Já pronto no repo:** engine Pixi (PixelScene/dither), assets CC0 0x72 baixados, plano em `docs/pixel-art-pro.md`. Falta só a geração coesa (Windows). No Mac dá pra testar via diffusers/ComfyUI, mas é lento.
 
+## [ ] 4. Blender headless (hero 3D shots) — melhor na GPU do Windows
+Único salto de QUALIDADE 3D real vs WebGL (GI, volumetria/god-rays oclusos, sombra suave, SSS). Scriptar render Python (Cycles/EEVEE Next) → sequência PNG → compor no Remotion/FFmpeg. Lento no Mac, rápido na GPU do Windows. Usar só em **hero shots** atmosféricos. Veredito completo em `docs/motion-engine.md`.
+
 ## Observações
 - Os dois usam **ComfyUI local + API** — vale subir o ComfyUI uma vez e os dois adapters conversam com ele.
 - Mac (sessão atual) tem alternativa local de imagem via **Draw Things + Flux schnell (Redux/IP-Adapter)** — mas o foco destes TODOs é o Windows (grátis, GPU).
