@@ -10,10 +10,14 @@
     "render:demo": "remotion render HorrorIntro out/demo.mp4"
   },
   "dependencies": {
+    "@react-three/drei": "^10.7.9",
     "@remotion/bundler": "4.0.549",
     "@remotion/cli": "4.0.549",
+    "@remotion/lottie": "^4.0.549",
     "@remotion/renderer": "4.0.549",
+    "@remotion/rive": "^4.0.549",
     "@remotion/three": "4.0.549",
+    "gsap": "^3.15.1",
     "pixi-filters": "^6.1.5",
     "pixi.js": "^8.23.0",
     "react": "19.0.0",

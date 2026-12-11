@@ -4,6 +4,9 @@ import { GatoPreto, GATO_PRETO_TOTAL } from './compositions/gato-preto/GatoPreto
 import { BuracoDaFechadura, BURACO_TOTAL } from './compositions/buraco-da-fechadura/BuracoDaFechadura';
 import { PixelPOC, PIXEL_POC_TOTAL } from './compositions/pixel-poc/PixelPOC';
 import { GatoPretoPixel, GATO_PRETO_PIXEL_TOTAL } from './compositions/gato-preto-pixel/GatoPretoPixel';
+import { EngDreiGsap, DREI_GSAP_TOTAL } from './compositions/engine-tests/DreiGsap';
+import { EngLottie, LOTTIE_TOTAL } from './compositions/engine-tests/LottieDemo';
+import { EngRive, RIVE_TOTAL } from './compositions/engine-tests/RiveDemo';
 
 // ===========================================================================
 // Registro de composições. Cada <Composition/> é um "vídeo" renderizável.
@@ -72,6 +75,35 @@ export const RemotionRoot: React.FC = () => {
         id="GatoPretoPixel"
         component={GatoPretoPixel}
         durationInFrames={GATO_PRETO_PIXEL_TOTAL}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+
+      {/* ===================================================================
+          ENGINE TESTS — 3 demos ADITIVOS vs o R3F atual (ver docs/motion-engine.md).
+          Clipes curtos, tema Gato Preto, 1080x1920 @30fps. NÃO mexem nas comps
+          GatoPreto/buraco/pixel existentes. =============================== */}
+      <Composition
+        id="EngDreiGsap"
+        component={EngDreiGsap}
+        durationInFrames={DREI_GSAP_TOTAL}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="EngLottie"
+        component={EngLottie}
+        durationInFrames={LOTTIE_TOTAL}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="EngRive"
+        component={EngRive}
+        durationInFrames={RIVE_TOTAL}
         fps={30}
         width={1080}
         height={1920}
